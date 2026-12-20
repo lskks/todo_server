@@ -5,13 +5,10 @@ project(TodoServer
     LANGUAGES CXX
 )
 
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
 include(FetchContent)
 FetchContent_Declare(
-  googletest
-  URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
+    googletest
+    URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
 )
 
 enable_testing()
@@ -34,21 +31,28 @@ add_executable(todo_example
     examples/main.cpp
 )
 
-# Test executable
-add_executable(todo_tests
-    tests/test.cpp
-)
-
-FetchContent_MakeAvailable(googletest)
-
 target_link_libraries(todo_example PRIVATE
     todo_core
+)
+
+# Test executable
+FetchContent_MakeAvailable(googletest)
+
+add_executable(todo_tests
+    tests/test.cpp
 )
 
 target_link_libraries(todo_tests PRIVATE
     todo_core
     GTest::gtest_main
 )
+
+# Enable strict compiler warnings for our own targets only (not GoogleTest)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(todo_core PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(todo_example PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(todo_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 
 include(GoogleTest)
 gtest_discover_tests(todo_tests)
