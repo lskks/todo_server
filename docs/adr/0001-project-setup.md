@@ -1,7 +1,10 @@
-# ADR 0001: Project Setup and Test Dependency Management
+---
+title: "ADR 0001: Project Setup and Test Dependency Management"
+status: "Accepted"
+date: "2026-12-20"
+---
 
-- **Status**: Accepted
-- **Date**: 2026-12-20
+# ADR 0001: Project Setup and Test Dependency Management
 
 ## Problem
 
@@ -16,8 +19,7 @@ The main decision to make immediately is how to integrate GoogleTest into the CM
 1. **CMake `FetchContent`**
    Download a pinned GoogleTest archive during CMake configure and build it as part of the project.
 2. **System Package Manager (`find_package(GTest)`)**
-   Install GoogleTest on the host (e.g., `apt install libgtest-dev`) and link against the pre-installed package.
-3. **Git Submodule**
+   Install GoogleTest on the host (e.g., `apt install libgtest-dev`) and link against the pre-installed package.3. **Git Submodule**
    Vendor the GoogleTest repository directly inside this repo.
 4. **Dedicated Package Manager (Conan / vcpkg)**
    Use an external C++ package manager to resolve, build, and cache dependencies.

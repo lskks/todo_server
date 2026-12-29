@@ -16,6 +16,8 @@ enable_testing()
 # Core library
 add_library(todo_core STATIC
     src/version.cpp
+    include/todo/unique_fd.h
+    src/unique_fd.cpp
 )
 
 target_include_directories(todo_core PUBLIC
