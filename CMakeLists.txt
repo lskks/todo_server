@@ -27,11 +27,19 @@ target_compile_features(todo_core PUBLIC
 )
 
 # Example executable
-add_executable(todo_example
+add_executable(todo_example 
     examples/main.cpp
 )
 
+add_executable(echoserver
+    examples/echoserver.cpp
+)
+
 target_link_libraries(todo_example PRIVATE
+    todo_core
+)
+
+target_link_libraries(echoserver PRIVATE
     todo_core
 )
 
