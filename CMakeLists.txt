@@ -49,7 +49,8 @@ target_link_libraries(echoserver PRIVATE
 FetchContent_MakeAvailable(googletest)
 
 add_executable(todo_tests
-    tests/test.cpp
+    tests/version_test.cpp
+    tests/unique_fd_test.cpp
 )
 
 target_link_libraries(todo_tests PRIVATE
